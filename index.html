@@ -260,6 +260,21 @@ section#cta2{background:var(--navy);color:#fff;text-align:center}
  .hero-text{padding:6px 22px 34px;margin-top:-56px}
  .tags{justify-content:center}
 }
+
+.cform{display:grid;gap:16px;max-width:760px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fld{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--muted)}
+.fld input,.fld textarea{font:inherit;font-size:15px;font-weight:400;color:var(--fg);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:11px 14px;width:100%;transition:border-color .15s,box-shadow .15s}
+.fld textarea{resize:vertical;min-height:140px;line-height:1.55}
+.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.fld .bad{border-color:var(--coral)}
+.fnote{margin:0;font-size:12.5px;color:var(--muted)}
+.fact{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.fact .btn{cursor:pointer;font:inherit;font-weight:600;font-size:14.5px}
+.fact .btn[disabled]{opacity:.6;cursor:progress;transform:none}
+.fst{margin:0;font-size:14px}.fst.ok{color:var(--accent-strong);font-weight:600}.fst.ko{color:var(--coral)}
+@media (max-width:640px){.fr{grid-template-columns:1fr}.fact .btn{width:100%;justify-content:center}}
+@media print{#ecrire{display:none}}
 </style>
 </head>
 <body>
@@ -686,6 +701,22 @@ section#cta2{background:var(--navy);color:#fff;text-align:center}
       </ul>
     </div>
   </section>
+  <section id="ecrire">
+    <div class="sec-head"><h2>Écrire un message</h2><p>Décrivez votre besoin en quelques lignes. Je réponds par e-mail, en général sous 48 heures.</p></div>
+    <form id="cf" class="cform" novalidate>
+      <input type="hidden" name="subject" value="Nouveau message depuis le portfolio">
+      <input type="hidden" name="from_name" value="Portfolio Herizo Andriantsoa">
+      <input type="checkbox" name="botcheck" id="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+      <div class="fr">
+        <label class="fld"><span>Nom</span><input name="name" type="text" autocomplete="name" required maxlength="80" placeholder="Votre nom"></label>
+        <label class="fld"><span>E-mail</span><input name="email" type="email" autocomplete="email" required maxlength="120" placeholder="vous@exemple.com"></label>
+      </div>
+      <label class="fld"><span>Message</span><textarea name="message" rows="6" required maxlength="3000" placeholder="Votre message"></textarea></label>
+      <p class="fnote">Vos informations servent uniquement à vous répondre.</p>
+      <div class="fact"><button class="btn" type="submit" id="cfb">Envoyer le message</button><p id="cfs" class="fst" role="status" aria-live="polite"></p></div>
+    </form>
+  </section>
+
 </div>
 
 
@@ -769,6 +800,29 @@ document.querySelectorAll('.copy').forEach(function(btn){
   // retour en haut
   var tb=document.createElement('button');tb.className='top';tb.type='button';tb.textContent='↑';tb.setAttribute('aria-label','Revenir en haut');tb.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};document.body.appendChild(tb);
   addEventListener('scroll',function(){tb.classList.toggle('on',scrollY>500)},{passive:true});
+})();
+
+// Formulaire : envoi via Web3Forms
+(function(){
+  var KEY='9886ea58-8a1b-4b9c-8408-9b47aa281b64'; // à remplacer par la clé reçue par e-mail sur web3forms.com
+  var f=document.getElementById('cf');if(!f)return;
+  var st=document.getElementById('cfs'),bt=document.getElementById('cfb');
+  function say(t,c){st.textContent=t;st.className='fst '+(c||'')}
+  f.addEventListener('submit',function(e){e.preventDefault();
+    var d=new FormData(f),ok=true;
+    ['name','email','message'].forEach(function(n){var i=f.elements[n];var v=(i.value||'').trim();var bad=!v||(n==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));i.classList.toggle('bad',bad);if(bad)ok=false});
+    if(!ok){say('Veuillez renseigner votre nom, un e-mail valide et votre message.','ko');return}
+    if(f.elements.botcheck.checked){return}
+    if(KEY.indexOf('VOTRE_')===0){say('Le formulaire n\'est pas encore activé. Écrivez-moi directement à herizo.andriantsoa@gmail.com.','ko');return}
+    var o={access_key:KEY};d.forEach(function(v,k){o[k]=v});
+    bt.disabled=true;say('Envoi en cours…');
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(o)})
+      .then(function(r){return r.json().then(function(j){return{ok:r.ok&&j.success,j:j}})})
+      .then(function(x){if(x.ok){say('Merci, votre message a bien été envoyé. Je vous répondrai rapidement.','ok');f.reset()}else{say('L\'envoi a échoué. Réessayez ou écrivez-moi à herizo.andriantsoa@gmail.com.','ko')}})
+      .catch(function(){say('Connexion impossible. Réessayez ou écrivez-moi à herizo.andriantsoa@gmail.com.','ko')})
+      .then(function(){setTimeout(function(){bt.disabled=false},4000)});
+  });
+  f.addEventListener('input',function(e){if(e.target.classList)e.target.classList.remove('bad')});
 })();
 </script>
 </body>
