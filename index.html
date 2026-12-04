@@ -342,6 +342,26 @@ section#cta2{background:var(--navy);color:#fff;text-align:center}
     <ol class="ledger" id="all">
 
       <li class="row">
+        <span class="yr">déc. 2026</span>
+        <div>
+          <h3>ZOMozika</h3>
+          <p class="client">Projet personnel · Application web et Android</p>
+		  
+        </div>
+        <div>
+		<a class="shot" href="https://zomozika.freedev.app/" target="_blank" rel="noopener"><img src="zomozika.PNG" alt="Capture d'écran d'IA générative en pratique" loading="lazy"></a>         
+          <p class="desc">Bibliothèque musicale en ligne : envoi de morceaux, lecture, playlists, recherche et mode sombre. Suppression protégée par un code de confirmation vérifié côté serveur. L'application est installable sur Android (APK) grâce au manifeste PWA. Développée, mise en ligne et exploitée par mes soins : hébergement PHP/MySQL, transfert FTP, base importée sous phpMyAdmin.</p>
+          <ul class="chips">
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="">PHP</li>
+            <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="">MySQL</li>
+            <li>PWA · APK Android</li>
+            <li>Déploiement</li>
+          </ul>
+          <p class="visit"><a href="https://zomozika.freedev.app/" target="_blank" rel="noopener">zomozika.freedev.app <span aria-hidden="true">↗</span></a></p>
+        </div>
+      </li>
+
+      <li class="row">
         <span class="yr">nov. 2026</span>
         <div>
           <h3>IA générative en pratique</h3>
@@ -661,6 +681,18 @@ section#cta2{background:var(--navy);color:#fff;text-align:center}
         </ul>
       </div>
 
+      <div class="skill">
+        <h3>Déploiement et exploitation</h3>
+        <ul class="tech">
+          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="" onerror="this.style.display='none'">Git · GitHub</li>
+          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cloudflare/cloudflare-original.svg" alt="" onerror="this.style.display='none'">Cloudflare Pages</li>
+          <li><span class="mono">FTP</span>FileZilla</li>
+          <li><span class="mono">WEB</span>InfinityFree (PHP/MySQL)</li>
+          <li><span class="mono">SQL</span>phpMyAdmin · import de base</li>
+          <li><span class="mono">APK</span>PWA · PWABuilder</li>
+        </ul>
+      </div>
+
       <div class="skill"><h3>Formation</h3><ul class="list"><li>Ingénierie de formation</li><li>Bureautique (Word, Excel, Teams)</li><li>Évaluation des acquis</li><li>Intel Educator 4.0</li><li>Montage vidéo et retouche photo</li></ul></div>
       <div class="skill"><h3>IA</h3><ul class="list"><li>Prompt engineering</li><li>Machine learning</li><li>IA générative</li><li>Automatisation par IA</li><li>Génération de quiz par IA, OCR</li></ul></div>
     </div>
@@ -775,7 +807,7 @@ document.querySelectorAll('.copy').forEach(function(btn){
 // Routeur : une page par rubrique
 (function(){
   var V=['accueil','apropos','projets','contact'],T={accueil:'Herizo Aimé Andriantsoa',apropos:'À propos',projets:'Projets',contact:'Contact'};
-  var CAT={'IA générative en pratique':'Éducation','Panneaux de signalisation routière':'Éducation','ExcelLab':'Éducation','BureautiqueLab':'Éducation','SmartQuiz':'Éducation','Gestion Étudiant':'Éducation','Gestion de réservation':'Transport','Digitalisation hospitalière HJRA':'Santé','Gestion de traite':'Finance','Gestion de cotisation':'Finance','Monographie communale':'Secteur public','Monographie régionale':'Secteur public','Taxe de résidence':'Secteur public'};
+  var CAT={'ZOMozika':'Application','IA générative en pratique':'Éducation','Panneaux de signalisation routière':'Éducation','ExcelLab':'Éducation','BureautiqueLab':'Éducation','SmartQuiz':'Éducation','Gestion Étudiant':'Éducation','Gestion de réservation':'Transport','Digitalisation hospitalière HJRA':'Santé','Gestion de traite':'Finance','Gestion de cotisation':'Finance','Monographie communale':'Secteur public','Monographie régionale':'Secteur public','Taxe de résidence':'Secteur public'};
   var rows=[].slice.call(document.querySelectorAll('#all .row'));
   rows.forEach(function(r){var t=r.querySelector('h3').textContent.trim();var c=CAT[t]||'Autres';r.dataset.cat=c;var p=r.querySelector('.client');if(p){var s=document.createElement('span');s.className='tagc';s.textContent=c;p.after(s)}});
   var rec=document.getElementById('recents');rows.slice(0,3).forEach(function(r){rec.appendChild(r.cloneNode(true))});
