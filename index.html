@@ -468,7 +468,24 @@ section#cta2{background:var(--navy);color:#fff;text-align:center}
           <p class="visit"><a href="https://zoexcellab.freedev.app/index.php" target="_blank" rel="noopener">zoexcellab.freedev.app <span aria-hidden="true">↗</span></a></p>
         </div>
       </li>
-
+		<li class="row">
+				<span class="yr">sept. 2026</span>
+				<div>
+				  <h3>Atelier HTML & CSS</h3>
+				  <p class="client">Projet pédagogique</p>
+				</div>
+				<div>
+				  <a class="shot duo" href="https://herizo-weblab.pages.dev" target="_blank" rel="noopener"><span class="lap"><img src="weblab.PNG" alt="Capture de weblab en pratique (ordinateur)" loading="lazy"></span><span class="ph"><img src="weblab-phone.png" alt="Capture de weblab en pratique (téléphone)" loading="lazy"></span></a>
+				  <p class="desc">Atelier interactif 100 % pratique en 35 exercices progressifs pour maîtriser le HTML et le CSS pas à pas. Lisez le cours, écrivez votre code (index.html et style.css), visualisez le rendu en temps réel et validez vos acquis grâce à la correction automatique. Inclut le mode sombre, la sauvegarde locale par groupe et fonctionne directement dans le navigateur.</p>
+				  <ul class="chips">
+					<li>HTML5</li>
+					<li>JavaScript</li>
+					<li>Quiz</li>
+					<li>IA générative</li>
+				  </ul>
+				  <p class="visit"><a href="https://herizo-weblab.pages.dev" target="_blank" rel="noopener">herizo-weblab.pages.dev <span aria-hidden="true">↗</span></a></p>
+				</div>
+		</li>
       <li class="row">
         <span class="yr">sept. 2026</span>
         <div>
@@ -859,7 +876,7 @@ document.querySelectorAll('.copy').forEach(function(btn){
 // Routeur : une page par rubrique
 (function(){
   var V=['accueil','apropos','projets','contact'],T={accueil:'Herizo Aimé Andriantsoa',apropos:'À propos',projets:'Projets',contact:'Contact'};
-  var CAT={'ZOMozika':'Application','Excel Avancé':'Éducation','Atelier Excel':'Éducation','IA générative en pratique':'Éducation','Panneaux de signalisation routière':'Éducation','ExcelLab':'Éducation','BureautiqueLab':'Éducation','SmartQuiz':'Éducation','Gestion Étudiant':'Éducation','Gestion de réservation':'Transport','Digitalisation hospitalière HJRA':'Santé','Gestion de traite':'Finance','Gestion de cotisation':'Finance','Monographie communale':'Secteur public','Monographie régionale':'Secteur public','Taxe de résidence':'Secteur public'};
+  var CAT={'ZOMozika':'Application','Excel Avancé':'Éducation','Atelier Excel':'Éducation','IA générative en pratique':'Éducation','Atelier HTML & CSS':'Éducation','Panneaux de signalisation routière':'Éducation','ExcelLab':'Éducation','BureautiqueLab':'Éducation','SmartQuiz':'Éducation','Gestion Étudiant':'Éducation','Gestion de réservation':'Transport','Digitalisation hospitalière HJRA':'Santé','Gestion de traite':'Finance','Gestion de cotisation':'Finance','Monographie communale':'Secteur public','Monographie régionale':'Secteur public','Taxe de résidence':'Secteur public'};
   var rows=[].slice.call(document.querySelectorAll('#all .row'));
   rows.forEach(function(r){var t=r.querySelector('h3').textContent.trim();var c=CAT[t]||'Autres';r.dataset.cat=c;var p=r.querySelector('.client');if(p){var s=document.createElement('span');s.className='tagc';s.textContent=c;p.after(s)}});
   var rec=document.getElementById('recents');['ZOMozika','ExcelLab','IA générative en pratique'].forEach(function(n){rows.forEach(function(r){if(r.querySelector('h3').textContent.trim()===n)rec.appendChild(r.cloneNode(true))})});
